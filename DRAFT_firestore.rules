@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection validation probe document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // -------------------------------------------------------------------------
+    // Core Identity & Validation Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function hasActiveStaffRecord() {
+      return isVerifiedEmail()
+        && exists(/databases/$(database)/documents/staffUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/staffUsers/$(request.auth.uid)).data.isBlocked == false;
+    }
+
+    function staffRole() {
+      return get(/databases/$(database)/documents/staffUsers/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'shoanuperera@gmail.com' ||
+        (hasActiveStaffRecord() && staffRole() == 'admin')
+      );
+    }
+
+    function isShopOwnerOrAdmin() {
+      return isAdmin() || (hasActiveStaffRecord() && staffRole() == 'shop_owner');
+    }
+
+    function isEditorOrAdmin() {
+      return isAdmin() || (hasActiveStaffRecord() && staffRole() == 'editor');
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Helpers (Anti-Update-Gap Blueprints)
+    // -------------------------------------------------------------------------
+    function isValidStaffUser(data) {
+      return data.keys().hasAll(['id', 'email', 'name', 'role', 'isBlocked', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'email', 'name', 'role', 'isBlocked', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.role in ['admin', 'shop_owner', 'editor']
+        && data.isBlocked is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll(['id', 'title', 'slug', 'content', 'isPublished', 'authorId'])
+        && data.keys().hasOnly(['id', 'title', 'slug', 'content', 'imageUrl', 'isPublished', 'publishedAt', 'authorId'])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 220
+        && data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.content is string && data.content.size() >= 10 && data.content.size() <= 20000
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 512))
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp)
+        && isValidId(data.authorId);
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'description', 'priceLkr', 'isActive', 'createdById'])
+        && data.keys().hasOnly(['id', 'name', 'description', 'priceLkr', 'imageUrl', 'isActive', 'createdById'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 160
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 2000
+        && data.priceLkr is number && data.priceLkr >= 0 && data.priceLkr <= 10000000
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 512))
+        && data.isActive is bool
+        && isValidId(data.createdById);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules (Strict 3-Collection Schema, Zero Public Sign-Up)
+    // -------------------------------------------------------------------------
+
+    // 1. StaffUser Allowlist (Admin-only management; self-protection enforced)
+    match /staffUsers/{staffId} {
+      allow get: if isValidId(staffId) && isVerifiedEmail() && (isAdmin() || existing().email == request.auth.token.email);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(staffId)
+        && isValidStaffUser(incoming())
+        && incoming().id == staffId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(staffId)
+        && isValidStaffUser(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'name', 'role', 'isBlocked', 'updatedAt'])
+        && !(existing().email == request.auth.token.email && (incoming().isBlocked == true || incoming().role != 'admin'));
+      allow delete: if isAdmin()
+        && isValidId(staffId)
+        && existing().email != request.auth.token.email;
+    }
+
+    // 2. News Articles (Public read when published; editor/admin write)
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().isPublished == true || isEditorOrAdmin());
+      allow list: if existing().isPublished == true || isEditorOrAdmin();
+      allow create: if isEditorOrAdmin()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().id == articleId
+        && incoming().authorId == request.auth.uid;
+      allow update: if isEditorOrAdmin()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'slug', 'content', 'imageUrl', 'isPublished', 'publishedAt']);
+      allow delete: if isEditorOrAdmin() && isValidId(articleId);
+    }
+
+    // 3. Shop Products (Public read when active; shop_owner/admin write)
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().isActive == true || isShopOwnerOrAdmin());
+      allow list: if existing().isActive == true || isShopOwnerOrAdmin();
+      allow create: if isShopOwnerOrAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == productId
+        && incoming().createdById == request.auth.uid;
+      allow update: if isShopOwnerOrAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == existing().id
+        && incoming().createdById == existing().createdById
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'priceLkr', 'imageUrl', 'isActive']);
+      allow delete: if isShopOwnerOrAdmin() && isValidId(productId);
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "staffUsers": [
+    {
+      "id": "staff_admin_1",
+      "email": "shoanuperera@gmail.com",
+      "name": "Shoanu Perera",
+      "role": "admin",
+      "isBlocked": false,
+      "createdAt": "2026-12-18T11:02:30.925Z",
+      "updatedAt": "2026-12-18T11:02:30.925Z"
+    }
+  ],
+  "articles": [
+    {
+      "id": "art_1",
+      "title": "National Moot Court Championship 2026 Opens Registrations at Hulftsdorp",
+      "slug": "national-moot-court-championship-2026",
+      "content": "The Law Students' Union of Sri Lanka has officially opened team nominations for the 2026 National Moot Court Competition. Rounds will be presided over by sitting Justices of the Court of Appeal and senior President's Counsel at the Sri Lanka Law College Main Auditorium.\n\nParticipating counsel from all recognized legal faculties across Sri Lanka will argue constitutional and commercial arbitration memorials over three days of oral advocacy.",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-18_at_10.09.55_987a5cc1.jpeg",
+      "isPublished": true,
+      "publishedAt": "2026-12-10T09:00:00.000Z",
+      "authorId": "staff_admin_1"
+    },
+    {
+      "id": "art_2",
+      "title": "Free Pro-Bono Legal Aid & Constitutional Literacy Clinic in Colombo 12",
+      "slug": "pro-bono-legal-aid-clinic-colombo",
+      "content": "Senior final-year law students, supervised by alumni practitioners, concluded the fourth quarterly Pro-Bono Legal Aid Clinic at Hulftsdorp. Over 140 community members received free guidance on fundamental rights petitions, labour tribunal procedures, and consumer protection.\n\nThe LSU Social & Welfare Committee continues to coordinate monthly outreach clinics across provincial centres.",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-18_at_10.09.58_86c28907.jpeg",
+      "isPublished": true,
+      "publishedAt": "2026-12-04T11:30:00.000Z",
+      "authorId": "staff_admin_1"
+    },
+    {
+      "id": "art_3",
+      "title": "LSU Editorial Board Invites Submissions for Law Review Vol. XXIX",
+      "slug": "lsu-law-review-vol-xxix-call-for-papers",
+      "content": "The Editorial Board of the Sri Lanka Law Students' Review invites original union notes, legislative critiques, and peer-reviewed essays for Volume XXIX. Priority themes include digital privacy statutes, maritime commerce, and public law remedies.\n\nManuscripts formatted in OSCOLA may be submitted directly to the Editorial Desk before the upcoming semester deadline.",
+      "imageUrl": null,
+      "isPublished": true,
+      "publishedAt": "2026-11-22T08:15:00.000Z",
+      "authorId": "staff_admin_1"
+    },
+    {
+      "id": "art_draft_1",
+      "title": "Draft: Preliminary Year Orientation & Library Schedule 2027",
+      "slug": "preliminary-year-orientation-schedule-2027",
+      "content": "Internal draft prepared by the Editorial team ahead of the 2027 orientation timetable announcement.",
+      "imageUrl": null,
+      "isPublished": false,
+      "publishedAt": null,
+      "authorId": "staff_admin_1"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_1",
+      "name": "LSU Official Crimson Hoodie",
+      "description": "Heavyweight 360gsm brushed cotton hoodie embroidered with the Hulftsdorf Law Crest.",
+      "priceLkr": 4800,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    },
+    {
+      "id": "prod_2",
+      "name": "Law College Embroidered Polo",
+      "description": "Breathable pique cotton polo with subtle gold scales emblem.",
+      "priceLkr": 2950,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    },
+    {
+      "id": "prod_3",
+      "name": "Golden Scales Lapel Pin",
+      "description": "Precision-cast brass lapel pin for court attire and moot court appearances.",
+      "priceLkr": 850,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    },
+    {
+      "id": "prod_4",
+      "name": "Hulftsdorf Leather-Bound Notebook",
+      "description": "200-page archival ivory ruled journal embossed with the LSU crest.",
+      "priceLkr": 1650,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    },
+    {
+      "id": "prod_5",
+      "name": "LSU Canvas Tote Bag",
+      "description": "Reinforced heavy canvas tote engineered to carry statute volumes and laptops.",
+      "priceLkr": 1200,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    },
+    {
+      "id": "prod_6",
+      "name": "Sri Lanka Moot Court Handbook",
+      "description": "Comprehensive memorial drafting, OSCOLA citation, and oral advocacy handbook.",
+      "priceLkr": 2200,
+      "imageUrl": null,
+      "isActive": true,
+      "createdById": "staff_admin_1"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_agm_2026",
+      "slug": "annual-general-meeting-2026",
+      "category": "AGM",
+      "status": "UPCOMING",
+      "isPublished": true,
+      "title": {
+        "en": "Annual General Meeting (AGM) 2026"
+      },
+      "description": {
+        "en": "Election of the new Executive Committee, annual financial report presentation, and union policy amendments."
+      },
+      "eventDateIso": "2026-12-28T09:30:00+05:30",
+      "dateLabel": "28",
+      "monthLabel": "DEC",
+      "timeLabel": "09:30 AM – 01:00 PM",
+      "venue": {
+        "en": "Main Auditorium, Sri Lanka Law College, Colombo 12"
+      },
+      "capacity": 300
+    },
+    {
+      "id": "evt_moot_2026",
+      "slug": "national-moot-court-competition-2026",
+      "category": "Moot Court",
+      "status": "UPCOMING",
+      "isPublished": true,
+      "title": {
+        "en": "National Moot Court Competition 2026"
+      },
+      "description": {
+        "en": "Sri Lanka's premier inter-university advocacy competition judged by sitting Justices and President's Counsel."
+      },
+      "eventDateIso": "2027-01-16T08:30:00+05:30",
+      "dateLabel": "16",
+      "monthLabel": "JAN",
+      "timeLabel": "08:30 AM – 05:30 PM",
+      "venue": {
+        "en": "Supreme Court Complex & Law College, Hulftsdorp"
+      },
+      "capacity": 220
+    },
+    {
+      "id": "evt_arbitration_2026",
+      "slug": "seminar-commercial-arbitration",
+      "category": "Seminars",
+      "status": "UPCOMING",
+      "isPublished": true,
+      "title": {
+        "en": "Seminar: Mastering Commercial Arbitration"
+      },
+      "description": {
+        "en": "An interactive workshop led by senior practitioners exploring domestic and international arbitration practice."
+      },
+      "eventDateIso": "2027-01-24T15:00:00+05:30",
+      "dateLabel": "24",
+      "monthLabel": "JAN",
+      "timeLabel": "03:00 PM – 05:00 PM",
+      "venue": {
+        "en": "Lecture Hall 01, Sri Lanka Law College"
+      },
+      "capacity": 120
+    },
+    {
+      "id": "evt_lawyers_night",
+      "slug": "lawyers-night-fellowship-dinner",
+      "category": "Socials",
+      "status": "UPCOMING",
+      "isPublished": true,
+      "title": {
+        "en": "Lawyers' Night & Annual Fellowship Dinner"
+      },
+      "description": {
+        "en": "An evening of networking, cultural performances, and celebration uniting students, alumni, and faculty."
+      },
+      "eventDateIso": "2027-02-07T19:00:00+05:30",
+      "dateLabel": "07",
+      "monthLabel": "FEB",
+      "timeLabel": "07:00 PM Onwards",
+      "venue": {
+        "en": "Galle Face Hotel, Colombo 03"
+      },
+      "capacity": 350
+    }
+  ],
+  "notices": [
+    {
+      "id": "notice_agm_2026",
+      "slug": "annual-general-meeting-2026",
+      "category": "ELECTION",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "Annual General Meeting 2026 & Nomination Guidelines"
+      },
+      "body": {
+        "en": "Official notice & nomination guidelines are now live for the 2026 Annual General Meeting at the Main Auditorium, Sri Lanka Law College."
+      },
+      "publishedAt": "2026-12-18T14:55:54.058Z"
+    },
+    {
+      "id": "notice_exam_2026",
+      "slug": "preliminary-exam-timetable-circular",
+      "category": "CIRCULAR",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "Preliminary & Intermediate Exam Timetable Circular"
+      },
+      "body": {
+        "en": "Examination schedules and hall allocation circulars are published at the Sri Lanka Law College Notice Board."
+      },
+      "publishedAt": "2026-12-18T14:55:54.058Z"
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub_sllsr_28",
+      "slug": "sllsr-vol-28",
+      "category": "Law Reviews",
+      "accessLevel": "FREE",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "Sri Lanka Law Students' Review — Vol. XXVIII"
+      },
+      "excerpt": {
+        "en": "Comprehensive peer-reviewed analysis of constitutional amendments, digital rights, and arbitration practice in Sri Lanka."
+      },
+      "authorName": "LSU Editorial Board",
+      "readTime": "18 min read",
+      "publishedLabel": "Oct 2026",
+      "pdfKey": "publications/SLLSR_Vol_28.pdf",
+      "downloadCount": 412
+    },
+    {
+      "id": "pub_fr_jurisprudence",
+      "slug": "fundamental-rights-jurisprudence-2026",
+      "category": "Union Notes",
+      "accessLevel": "FREE",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "Recent Developments in Fundamental Rights Jurisprudence"
+      },
+      "excerpt": {
+        "en": "A critical review of landmark Supreme Court determinations concerning Article 12(1) equality guarantees."
+      },
+      "authorName": "Nethmi Senanayake",
+      "readTime": "7 min read",
+      "publishedLabel": "Nov 2026",
+      "pdfKey": "publications/FR_Jurisprudence_2026.pdf",
+      "downloadCount": 289
+    },
+    {
+      "id": "pub_ai_ip",
+      "slug": "ai-liability-ip-south-asia",
+      "category": "Law Reviews",
+      "accessLevel": "FREE",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "AI Liability & Intellectual Property in South Asia"
+      },
+      "excerpt": {
+        "en": "Evaluating statutory gaps in Sri Lanka's Intellectual Property Act regarding generative AI outputs."
+      },
+      "authorName": "Roshan Fernando",
+      "readTime": "12 min read",
+      "publishedLabel": "Sep 2026",
+      "pdfKey": "publications/AI_IP_South_Asia.pdf",
+      "downloadCount": 175
+    },
+    {
+      "id": "pub_contract_compendium",
+      "slug": "intermediate-contract-case-compendium",
+      "category": "Union Notes",
+      "accessLevel": "FREE",
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "title": {
+        "en": "Intermediate Year — Law of Contract Case Compendium"
+      },
+      "excerpt": {
+        "en": "Essential Roman-Dutch and English law precedents summarized for exam preparation."
+      },
+      "authorName": "Academic Committee",
+      "readTime": "10 min read",
+      "publishedLabel": "Aug 2026",
+      "pdfKey": "publications/Contract_Compendium_2026.pdf",
+      "downloadCount": 511
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_2d66ea28-a9a3-4953-815d-26d54344d772",
+      "orderNumber": "LSU-ORD-261218-413699",
+      "buyer": {
+        "fullName": "Arjun Senanayake",
+        "institutionName": "Sri Lanka Law College",
+        "collegeRegNo": "SLLC/2024/4912",
+        "nationalId": "199834102941",
+        "contactNumber": "+94 77 987 6543",
+        "address": "244 Hulftsdorp Street, Colombo 12",
+        "email": "arjun@lawcollege.ac.lk"
+      },
+      "items": [
+        {
+          "productId": "prod_1",
+          "name": "LSU Official Crimson Hoodie",
+          "priceLkr": 4800,
+          "quantity": 2,
+          "subtotalLkr": 9600
+        }
+      ],
+      "totalAmountLkr": 9600,
+      "currency": "LKR",
+      "status": "COMPLETED",
+      "paymentMethod": "PAYHERE",
+      "createdAt": "2026-12-18T14:55:59.881Z",
+      "payherePaymentId": "PH-TEST-998877",
+      "completedAt": "2026-12-18T14:55:59.896Z"
+    },
+    {
+      "id": "ord_972a025f-ad94-4871-9e64-67c6d537b9db",
+      "orderNumber": "LSU-ORD-261218-A9DA0A",
+      "buyer": {
+        "fullName": "Kavindi Bandara",
+        "institutionName": "Faculty of Law, University of Colombo",
+        "collegeRegNo": "UOC/LAW/2023/118",
+        "nationalId": "200084501923",
+        "contactNumber": "+94 71 234 5678",
+        "address": "No 15, Reid Avenue, Colombo 07",
+        "email": "kavindi@law.cmb.ac.lk"
+      },
+      "items": [
+        {
+          "productId": "prod_2",
+          "name": "Law College Embroidered Polo",
+          "priceLkr": 2950,
+          "quantity": 1,
+          "subtotalLkr": 2950
+        }
+      ],
+      "totalAmountLkr": 2950,
+      "currency": "LKR",
+      "status": "COMPLETED",
+      "paymentMethod": "PAYHERE",
+      "createdAt": "2026-12-18T14:56:18.053Z",
+      "payherePaymentId": "320027189123",
+      "completedAt": "2026-12-18T14:56:18.077Z"
+    },
+    {
+      "id": "ord_92788287-2819-47ae-9a68-0adce765fe87",
+      "orderNumber": "LSU-ORD-261218-F9B83A",
+      "buyer": {
+        "fullName": "Dilshan Silva",
+        "institutionName": "Sri Lanka Law College",
+        "collegeRegNo": "SLLC/2025/1109",
+        "nationalId": "199732104921",
+        "contactNumber": "+94 77 444 8899",
+        "address": "Hulftsdorp, Colombo 12"
+      },
+      "items": [
+        {
+          "productId": "prod_1",
+          "name": "LSU Official Crimson Hoodie",
+          "priceLkr": 4800,
+          "quantity": 1,
+          "subtotalLkr": 4800
+        }
+      ],
+      "totalAmountLkr": 4800,
+      "currency": "LKR",
+      "status": "PENDING_PAYMENT",
+      "paymentMethod": "PAYHERE",
+      "merchantBank": {
+        "bankName": "Hatton National Bank (HNB)",
+        "branch": "Katubedda Branch",
+        "accountNumber": "208020140199",
+        "accountName": "Law Students' Union of Sri Lanka"
+      },
+      "createdAt": "2026-12-18T15:17:40.683Z"
+    },
+    {
+      "id": "ord_098398d7-ee0f-432b-a924-581c94d645f3",
+      "orderNumber": "LSU-ORD-261218-25F8D4",
+      "buyer": {
+        "fullName": "Nadeeka Perera",
+        "institutionName": "Faculty of Law, University of Colombo",
+        "collegeRegNo": "UOC/2024/098",
+        "nationalId": "199855401992",
+        "contactNumber": "+94 71 888 2233",
+        "address": "Katubedda, Moratuwa"
+      },
+      "items": [
+        {
+          "productId": "prod_3",
+          "name": "Golden Scales Lapel Pin",
+          "priceLkr": 850,
+          "quantity": 2,
+          "subtotalLkr": 1700
+        }
+      ],
+      "totalAmountLkr": 1700,
+      "currency": "LKR",
+      "status": "PENDING_PAYMENT",
+      "paymentMethod": "BANK_TRANSFER",
+      "merchantBank": {
+        "bankName": "Hatton National Bank (HNB)",
+        "branch": "Katubedda Branch",
+        "accountNumber": "208020140199",
+        "accountName": "Law Students' Union of Sri Lanka"
+      },
+      "createdAt": "2026-12-18T15:17:40.714Z"
+    }
+  ]
+}

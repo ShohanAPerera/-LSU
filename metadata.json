@@ -1,0 +1,6 @@
+{
+  "name": "Law Students' Union of Sri Lanka",
+  "description": "Official platform and REST API for the Law Students' Union of Sri Lanka (LSU Sri Lanka) featuring trilingual EN/SI/TA support, legal publications, LKR merchandise store, events, and student welfare services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
