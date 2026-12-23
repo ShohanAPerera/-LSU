@@ -132,7 +132,7 @@ export function PayHereCheckoutModal({
 
   function handleCopyAccountNo() {
     if (navigator?.clipboard) {
-      navigator.clipboard.writeText('208020140199');
+      navigator.clipboard.writeText('0078713563');
       setCopiedAccountNo(true);
       setTimeout(() => setCopiedAccountNo(false), 2200);
     }
@@ -314,7 +314,7 @@ export function PayHereCheckoutModal({
         payherePaymentId:
           simulatedPaymentId ||
           (paymentMethod === 'BANK_TRANSFER'
-            ? bankTransferRef.trim() || `HNB-${Date.now().toString().slice(-6)}`
+            ? bankTransferRef.trim() || `BOC-${Date.now().toString().slice(-6)}`
             : `PH-TXN-${Date.now().toString().slice(-6)}`),
       });
 
@@ -484,14 +484,14 @@ export function PayHereCheckoutModal({
                           Official Merchant Account
                         </span>
                         <span className="text-xs font-semibold text-slate-300">
-                          Hatton National Bank (HNB)
+                          Bank Of Ceylon
                         </span>
                       </div>
                       <p className="font-mono text-base font-bold text-white tracking-wider mt-1">
-                        208020140199
+                        0078713563
                       </p>
                       <p className="text-[11px] text-slate-300">
-                        Branch: <span className="text-amber-200 font-medium">Katubedda Branch</span> · A/C Name:{' '}
+                        A/C Name:{' '}
                         <span className="text-white font-medium">Law Students&apos; Union of Sri Lanka</span>
                       </p>
                     </div>
@@ -549,7 +549,7 @@ export function PayHereCheckoutModal({
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Direct transfer to HNB Katubedda (208020140199) and upload receipt
+                        Direct transfer to Bank Of Ceylon (0078713563) and upload receipt
                       </p>
                     </div>
                   </button>
@@ -660,7 +660,7 @@ export function PayHereCheckoutModal({
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. HNB-TXN-109283 or Katubedda Branch Ref"
+                      placeholder="e.g. BOC-TXN-109283 or Branch Ref"
                       value={bankTransferRef}
                       onChange={(e) => setBankTransferRef(e.target.value)}
                       className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#8B0000]/20"
@@ -1045,10 +1045,10 @@ export function PayHereCheckoutModal({
                       Settlement &amp; Payment Info
                     </span>
                     <p className="text-slate-700 font-medium">
-                      Bank: Hatton National Bank (HNB)
+                      Bank: Bank Of Ceylon
                     </p>
                     <p className="text-slate-600 font-mono text-[11px]">
-                      A/C: 208020140199 (Katubedda Branch)
+                      A/C: 0078713563
                     </p>
                     <p className="text-slate-600 font-mono text-[11px]">
                       Method:{' '}

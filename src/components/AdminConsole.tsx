@@ -2105,7 +2105,7 @@ export function AdminConsole({
                   </p>
                   <div className="mt-2 inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-mono">
                     <span className="text-amber-400 font-bold uppercase tracking-wider text-[10px]">Merchant Settlement:</span>
-                    <span>HNB Katubedda Branch (A/C: 208020140199)</span>
+                    <span>Bank Of Ceylon (A/C: 0078713563)</span>
                   </div>
                 </div>
 
@@ -2546,7 +2546,11 @@ export function AdminConsole({
                       </div>
                       <div className="flex flex-wrap justify-between gap-2 text-[11px]">
                         <span className="text-slate-500">Merchant Account:</span>
-                        <span className="font-mono text-slate-800">HNB Katubedda (208020140199)</span>
+                        <span className="font-mono text-slate-800">
+                          {selectedOrder.merchantBank
+                            ? `${selectedOrder.merchantBank.bankName} (${selectedOrder.merchantBank.accountNumber})`
+                            : 'Bank Of Ceylon (0078713563)'}
+                        </span>
                       </div>
                       {selectedOrder.payherePaymentId && (
                         <div className="flex flex-wrap justify-between gap-2 text-[11px]">

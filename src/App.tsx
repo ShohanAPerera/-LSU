@@ -243,6 +243,17 @@ export default function App() {
     });
   }, [publications, pubFilter, quickSearch]);
 
+  const filteredNotices = useMemo(() => {
+    const q = quickSearch.trim().toLowerCase();
+    if (!q) return notices;
+    return notices.filter(
+      (n) =>
+        n.title.toLowerCase().includes(q) ||
+        n.body.toLowerCase().includes(q) ||
+        n.category.toLowerCase().includes(q),
+    );
+  }, [notices, quickSearch]);
+
   const filteredEvents = useMemo(() => {
     if (eventFilter === 'All') return events;
     return events.filter((e) => e.category === eventFilter);
@@ -623,6 +634,25 @@ export default function App() {
                     </div>
                   ))}
                 </div>
+                {notices.length > 0 && (
+                  <div className="mt-3.5 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPubFilter('Notices');
+                        navigateTo('publications');
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B0000] hover:underline"
+                    >
+                      <span>
+                        {notices.length > 2
+                          ? `View all ${notices.length} notices in Publications`
+                          : 'View notices in Publications'}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -831,7 +861,7 @@ export default function App() {
         {activeSection === 'publications' && (
           <section className="py-8 sm:py-12 lg:py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
-              {featuredPublication && (
+              {pubFilter !== 'Notices' && featuredPublication && (
                 <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-lsu-gradient p-6 sm:p-8 lg:p-12 text-white shadow-xl shadow-red-950/15 ring-1 ring-inset ring-white/15">
                   {featuredPublication.imageUrl && (
                     <>
@@ -884,7 +914,7 @@ export default function App() {
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-fit overflow-x-auto no-scrollbar">
-                  {['All', 'Law Reviews', 'Union Notes'].map((cat) => (
+                  {['All', 'Law Reviews', 'Union Notes', 'Notices'].map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setPubFilter(cat)}
@@ -897,56 +927,144 @@ export default function App() {
                   ))}
                 </div>
                 <span className="text-xs font-medium text-slate-500 tabular-nums">
-                  Showing {filteredPublications.length} publication{filteredPublications.length !== 1 ? 's' : ''}
+                  {pubFilter === 'Notices'
+                    ? `Showing ${filteredNotices.length} notice${filteredNotices.length !== 1 ? 's' : ''}`
+                    : pubFilter === 'All'
+                      ? `Showing ${filteredPublications.length} publication${filteredPublications.length !== 1 ? 's' : ''} · ${filteredNotices.length} notice${filteredNotices.length !== 1 ? 's' : ''}`
+                      : `Showing ${filteredPublications.length} publication${filteredPublications.length !== 1 ? 's' : ''}`}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {filteredPublications.map((p) => (
-                  <article key={p.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+              {pubFilter !== 'Notices' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {filteredPublications.map((p) => (
+                    <article key={p.id} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+                      <div>
+                        {p.imageUrl && (
+                          <div className="bg-slate-50 border-b border-slate-100 p-3 flex items-center justify-center">
+                            <img
+                              src={p.imageUrl}
+                              alt={p.title}
+                              className="w-full h-52 object-contain rounded-xl"
+                            />
+                          </div>
+                        )}
+                        <div className="p-5 sm:p-6">
+                          <div className="text-xs text-slate-500 mb-3 flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-[#8B0000]">{p.category}</span>
+                            <span>·</span>
+                            <span>{p.publishedLabel}</span>
+                            <span>·</span>
+                            <span>Open Access</span>
+                            {p.isFeatured && (
+                              <span className="ml-auto px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug mb-2">{p.title}</h3>
+                          <p className="text-xs text-slate-600 leading-relaxed mb-1">
+                            <LinkedText text={p.excerpt} />
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div className="text-xs text-slate-500 truncate">
+                          {p.authorName} · {p.readTime}
+                        </div>
+                        <button
+                          onClick={() => setPreviewPub(p)}
+                          className="min-h-[40px] sm:min-h-[34px] px-4 py-1.5 rounded-lg bg-red-50 hover:bg-[#8B0000] text-[#8B0000] hover:text-white text-xs font-semibold shrink-0 transition"
+                        >
+                          Read
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {(pubFilter === 'All' || pubFilter === 'Notices') && (
+                <div
+                  id="publications-notices"
+                  className={pubFilter === 'All' ? 'pt-6 sm:pt-8 border-t border-slate-200/80 space-y-5 sm:space-y-6' : 'space-y-5 sm:space-y-6'}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                      {p.imageUrl && (
-                        <div className="bg-slate-50 border-b border-slate-100 p-3 flex items-center justify-center">
-                          <img
-                            src={p.imageUrl}
-                            alt={p.title}
-                            className="w-full h-52 object-contain rounded-xl"
-                          />
-                        </div>
-                      )}
-                      <div className="p-5 sm:p-6">
-                        <div className="text-xs text-slate-500 mb-3 flex flex-wrap items-center gap-1.5">
-                          <span className="font-semibold text-[#8B0000]">{p.category}</span>
-                          <span>·</span>
-                          <span>{p.publishedLabel}</span>
-                          <span>·</span>
-                          <span>Open Access</span>
-                          {p.isFeatured && (
-                            <span className="ml-auto px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
-                              Featured
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug mb-2">{p.title}</h3>
-                        <p className="text-xs text-slate-600 leading-relaxed mb-1">
-                          <LinkedText text={p.excerpt} />
-                        </p>
-                      </div>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-[#C62828]">Official Archive</p>
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                        Official Notices
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        The latest two notices are featured on the landing page. All published notices and circulars are archived here.
+                      </p>
                     </div>
-                    <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                      <div className="text-xs text-slate-500 truncate">
-                        {p.authorName} · {p.readTime}
-                      </div>
-                      <button
-                        onClick={() => setPreviewPub(p)}
-                        className="min-h-[40px] sm:min-h-[34px] px-4 py-1.5 rounded-lg bg-red-50 hover:bg-[#8B0000] text-[#8B0000] hover:text-white text-xs font-semibold shrink-0 transition"
-                      >
-                        Read
-                      </button>
+                  </div>
+
+                  {filteredNotices.length === 0 ? (
+                    <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                      No official notices match your search right now.
                     </div>
-                  </article>
-                ))}
-              </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                      {filteredNotices.map((n) => (
+                        <article
+                          key={n.id}
+                          className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col justify-between hover:border-[#C62828]/40 transition"
+                        >
+                          <div>
+                            {n.imageUrl ? (
+                              <div className="bg-slate-50 border-b border-slate-100 p-3 flex items-center justify-center">
+                                <img
+                                  src={n.imageUrl}
+                                  alt={n.title}
+                                  className="w-full h-52 object-contain rounded-xl"
+                                />
+                              </div>
+                            ) : (
+                              <div className="h-24 bg-gradient-to-br from-red-50 to-slate-50 border-b border-slate-100 flex items-center justify-center text-[#8B0000]/40">
+                                <Megaphone className="w-8 h-8" />
+                              </div>
+                            )}
+                            <div className="p-5 sm:p-6">
+                              <div className="text-xs text-slate-500 mb-2.5 flex flex-wrap items-center gap-1.5">
+                                <span className="font-semibold text-[#8B0000]">{n.category}</span>
+                                {n.publishedAt && (
+                                  <>
+                                    <span>·</span>
+                                    <span>
+                                      {new Date(n.publishedAt).toLocaleDateString('en-LK', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric',
+                                      })}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                              <h4 className="font-serif text-lg font-bold text-slate-900 leading-snug mb-2">
+                                {n.title}
+                              </h4>
+                              <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                                <LinkedText text={n.body} />
+                              </p>
+                            </div>
+                          </div>
+                          <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() => setReadingNotice(n)}
+                              className="min-h-[40px] sm:min-h-[34px] px-4 py-1.5 rounded-lg bg-red-50 hover:bg-[#8B0000] text-[#8B0000] hover:text-white text-xs font-semibold transition"
+                            >
+                              View Notice
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </section>
         )}
@@ -1380,7 +1498,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                Complete your order by uploading your HNB bank deposit slip.
+                Complete your order by uploading your Bank Of Ceylon deposit slip.
               </p>
               {cart.length > 0 && (
                 <div className="space-y-2 pt-1">

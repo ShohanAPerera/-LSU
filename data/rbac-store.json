@@ -386,9 +386,9 @@
       "status": "PENDING_PAYMENT",
       "paymentMethod": "PAYHERE",
       "merchantBank": {
-        "bankName": "Hatton National Bank (HNB)",
-        "branch": "Katubedda Branch",
-        "accountNumber": "208020140199",
+        "bankName": "Bank Of Ceylon",
+        "branch": "",
+        "accountNumber": "0078713563",
         "accountName": "Law Students' Union of Sri Lanka"
       },
       "createdAt": "2026-12-18T15:17:40.683Z"
@@ -418,9 +418,9 @@
       "status": "PENDING_PAYMENT",
       "paymentMethod": "BANK_TRANSFER",
       "merchantBank": {
-        "bankName": "Hatton National Bank (HNB)",
-        "branch": "Katubedda Branch",
-        "accountNumber": "208020140199",
+        "bankName": "Bank Of Ceylon",
+        "branch": "",
+        "accountNumber": "0078713563",
         "accountName": "Law Students' Union of Sri Lanka"
       },
       "createdAt": "2026-12-18T15:17:40.714Z"

@@ -23,9 +23,9 @@ export const env = {
   payhereMerchantId: process.env.PAYHERE_MERCHANT_ID || '1211149',
   payhereMerchantSecret: process.env.PAYHERE_MERCHANT_SECRET || '4TxO8H1X4O9u4g3N2c1r8',
   payhereSandbox: process.env.PAYHERE_SANDBOX !== 'false',
-  merchantBankName: process.env.MERCHANT_BANK_NAME || 'Hatton National Bank (HNB)',
-  merchantBankBranch: process.env.MERCHANT_BANK_BRANCH || 'Katubedda Branch',
-  merchantBankAccountNo: process.env.MERCHANT_BANK_ACCOUNT_NO || '208020140199',
+  merchantBankName: process.env.MERCHANT_BANK_NAME || 'Bank Of Ceylon',
+  merchantBankBranch: process.env.MERCHANT_BANK_BRANCH || '',
+  merchantBankAccountNo: process.env.MERCHANT_BANK_ACCOUNT_NO || '0078713563',
   merchantAccountName: process.env.MERCHANT_ACCOUNT_NAME || "Law Students' Union of Sri Lanka",
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
 
